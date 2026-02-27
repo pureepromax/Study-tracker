@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Study Tracker</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(to right, #e0e7ff, #f8faff);
+  text-align: center;
+  padding: 50px;
+}
+
+h1 {
+  color: #333;
+}
+
+input {
+  padding: 12px;
+  width: 220px;
+  border-radius:
+  border: 1px solid #ccc;
+}
+
+button {
+  padding: 10px 12px;
+  margin-left: 5px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: 0.8;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 20px;
+}
+
+li {
+  background-color: white;
+  margin: 10px auto;
+  padding: 10px;
+  width: 280px;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>📚 Study Tracker</h1>
+
+<input type="text" id="taskInput" placeholder="Enter your task...">
+<button onclick="addTask()">Add</button>
+
+<ul id="taskList"></ul>
+
+<script>
+function addTask() {
+  let input = document.getElementById("taskInput");
+  let taskText = input.value;
+
+  if (taskText !== "") {
+    let li = document.createElement("li");
+    li.textContent = taskText;
+
+    // ปุ่มติ๊กเสร็จ
+    let doneBtn = document.createElement("button");
+    doneBtn.textContent = " ✔️ ";
+
+    doneBtn.onclick = function() {
+     if (li.style.textDecoration === "line-through") {
+      li.style.textDecoration = "none";
+      li.style.color = "black";
+    } else {
+      li.style.textDecoration = "line-through";
+      li.style.color = "gray";
+      }
+    };
+
+    // ปุ่มลบ
+    let deleteBtn = document.createElement("button");
+    deleteBtn.textContent = " ❌ ";
+
+    deleteBtn.onclick = function() {
+      li.remove();
+    };
+
+    li.appendChild(doneBtn);
+    li.appendChild(deleteBtn);
+
+    document.getElementById("taskList").appendChild(li);
+    input.value = "";
+  }
+}
+</script>
+
+</body>
+</html>
